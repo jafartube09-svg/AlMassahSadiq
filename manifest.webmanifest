@@ -1,0 +1,11 @@
+{
+  "name": "المساح صادق",
+  "short_name": "المساح صادق",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#11161c",
+  "theme_color": "#171c22",
+  "description": "أدوات المساحة والحسابات الهندسية دون إنترنت"
+}

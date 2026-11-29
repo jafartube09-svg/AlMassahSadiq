@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171c22">
+<meta name="description" content="المساح صادق - أدوات حسابية مساحية تعمل دون إنترنت">
+<link rel="manifest" href="manifest.webmanifest">
+<title>المساح صادق</title>
+<style>
+:root{--bg:#11161c;--panel:#1b232c;--panel2:#222d38;--yellow:#f5c518;--text:#f3f5f7;--muted:#aab4bf;--line:#34414e;--green:#24b59a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:24px 18px 18px;background:linear-gradient(145deg,#202a34,#11161c);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:2px solid var(--yellow);border-radius:14px;display:grid;place-items:center;color:var(--yellow);font-weight:900;font-size:18px;letter-spacing:-2px}
+h1{font-size:21px;margin:0}header p{color:var(--muted);margin:5px 0 0;font-size:12px}
+main{padding:16px;max-width:760px;margin:auto}.section-title{font-size:14px;color:var(--yellow);margin:8px 2px 12px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;text-align:right;color:var(--text);min-height:88px}
+.tool b{display:block;font-size:15px;margin-bottom:5px}.tool small{color:var(--muted);font-size:11px}
+.tool:active,button:active{transform:scale(.985)}
+.card{display:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.card.active{display:block}.card h2{font-size:18px;margin:0 0 14px}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
+input,textarea,select{width:100%;background:#10161c;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;font:inherit;outline:none}
+textarea{min-height:130px;direction:ltr;text-align:left}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:10px;padding:12px 15px;background:var(--yellow);color:#171c22;font-weight:800;font-size:14px;margin-top:14px;width:100%}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.result{margin-top:14px;background:#10161c;border:1px solid #475563;border-radius:12px;padding:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.back{width:auto;margin:0 0 14px;background:transparent;color:var(--yellow);padding:0}
+footer{text-align:center;color:#778390;font-size:11px;padding:24px}
+.note{color:var(--muted);font-size:11px;line-height:1.7}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">SA</div><div><h1>المساح صادق</h1><p>أدوات المساحة والحسابات الهندسية</p></div></div></header>
+<main>
+<div id="home">
+<div class="section-title">الأدوات المتاحة</div>
+<div class="grid">
+<button class="tool" onclick="openTool('distance')"><b>حساب المسافة</b><small>المسافة بين نقطتين بالإحداثيات</small></button>
+<button class="tool" onclick="openTool('area')"><b>حساب مساحة مضلع</b><small>مساحة ومحيط من الإحداثيات</small></button>
+<button class="tool" onclick="openTool('bearing')"><b>الاتجاه والسمت</b><small>السمت والمسافة بين نقطتين</small></button>
+<button class="tool" onclick="openTool('level')"><b>حساب المناسيب</b><small>منسوب النقطة بطريقة HI</small></button>
+<button class="tool" onclick="openTool('volume')"><b>حجم الحفر والردم</b><small>متوسط مساحتي مقطعين</small></button>
+<button class="tool" onclick="openTool('convert')"><b>تحويل وحدات</b><small>متر، قدم، كيلومتر، هكتار</small></button>
+<button class="tool" onclick="openTool('points')"><b>جدول الإحداثيات</b><small>قراءة وحساب نقاط CSV</small></button>
+<button class="tool" onclick="openTool('divide')"><b>تقسيم المساحة</b><small>تقسيم مساحة إلى حصص متساوية</small></button>
+</div>
+<p class="note">هذه نسخة أولية مستقلة تعمل محلياً دون اتصال. النتائج الحسابية تعتمد على إدخال الإحداثيات والوحدات بشكل صحيح.</p>
+</div>
+
+<section id="distance" class="card"><button class="back" onclick="home()">← رجوع</button><h2>حساب المسافة بين نقطتين</h2>
+<div class="row"><div><label>شرقـي X1</label><input id="dx1" type="number" step="any"></div><div><label>شمالي Y1</label><input id="dy1" type="number" step="any"></div></div>
+<div class="row"><div><label>شرقـي X2</label><input id="dx2" type="number" step="any"></div><div><label>شمالي Y2</label><input id="dy2" type="number" step="any"></div></div>
+<button onclick="calcDistance()">احسب</button><div id="dres" class="result" hidden></div></section>
+
+<section id="area" class="card"><button class="back" onclick="home()">← رجوع</button><h2>مساحة ومحيط مضلع</h2>
+<label>الإحداثيات — كل سطر: X,Y (ثلاث نقاط أو أكثر)</label><textarea id="coords" placeholder="500,1000&#10;550,1000&#10;550,1040&#10;500,1040"></textarea>
+<button onclick="calcArea()">احسب المساحة والمحيط</button><div id="ares" class="result" hidden></div></section>
+
+<section id="bearing" class="card"><button class="back" onclick="home()">← رجوع</button><h2>السمت والمسافة</h2>
+<div class="row"><div><label>X1 شرقي</label><input id="bx1" type="number" step="any"></div><div><label>Y1 شمالي</label><input id="by1" type="number" step="any"></div></div>
+<div class="row"><div><label>X2 شرقي</label><input id="bx2" type="number" step="any"></div><div><label>Y2 شمالي</label><input id="by2" type="number" step="any"></div></div>
+<button onclick="calcBearing()">احسب</button><div id="bres" class="result" hidden></div></section>
+
+<section id="level" class="card"><button class="back" onclick="home()">← رجوع</button><h2>حساب المناسيب — HI</h2>
+<div class="row"><div><label>منسوب BM</label><input id="bm" type="number" step="any"></div><div><label>قراءة خلفية BS</label><input id="bs" type="number" step="any"></div></div>
+<label>قراءة أمامية FS</label><input id="fs" type="number" step="any">
+<button onclick="calcLevel()">احسب المنسوب</button><div id="lres" class="result" hidden></div></section>
+
+<section id="volume" class="card"><button class="back" onclick="home()">← رجوع</button><h2>حجم بين مقطعين</h2>
+<div class="row"><div><label>مساحة المقطع الأول m²</label><input id="v1" type="number" step="any"></div><div><label>مساحة المقطع الثاني m²</label><input id="v2" type="number" step="any"></div></div>
+<label>المسافة بين المقطعين m</label><input id="vd" type="number" step="any">
+<button onclick="calcVolume()">احسب الحجم</button><div id="vres" class="result" hidden></div></section>
+
+<section id="convert" class="card"><button class="back" onclick="home()">← رجوع</button><h2>تحويل الوحدات</h2>
+<label>القيمة</label><input id="cv" type="number" step="any" value="1">
+<label>من</label><select id="from"><option value="m">متر</option><option value="km">كيلومتر</option><option value="ft">قدم</option><option value="ha">هكتار</option><option value="acre">إيكر</option><option value="sqm">متر مربع</option></select>
+<label>إلى</label><select id="to"><option value="ft">قدم</option><option value="m">متر</option><option value="km">كيلومتر</option><option value="ha">هكتار</option><option value="acre">إيكر</option><option value="sqm">متر مربع</option></select>
+<button onclick="convertUnits()">حوّل</button><div id="cres" class="result" hidden></div></section>
+
+<section id="points" class="card"><button class="back" onclick="home()">← رجوع</button><h2>جدول الإحداثيات</h2>
+<label>أدخل النقاط: الاسم,X,Y — كل نقطة بسطر</label><textarea id="ptdata" placeholder="P1,500,1000&#10;P2,550,1000"></textarea>
+<button onclick="processPoints()">تحليل النقاط</button><div id="pres" class="result" hidden></div></section>
+
+<section id="divide" class="card"><button class="back" onclick="home()">← رجوع</button><h2>تقسيم المساحة إلى حصص متساوية</h2>
+<label>المساحة الكلية m²</label><input id="total" type="number" step="any">
+<label>عدد الحصص</label><input id="parts" type="number" step="1" min="1">
+<button onclick="divideArea()">احسب الحصة</button><div id="divres" class="result" hidden></div></section>
+</main>
+<footer>المساح صادق · Eng.Jafar Sadiq · إصدار تجريبي أولي</footer>
+<script>
+const $=id=>document.getElementById(id), num=id=>{let v=Number($(id).value);if(!$(id).value.trim()||!Number.isFinite(v))throw Error('يرجى إدخال جميع القيم بصورة صحيحة');return v}, fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:4});
+function show(id,s){$(id).textContent=s;$(id).hidden=false}
+function run(id,fn){try{fn()}catch(e){show(id,'خطأ: '+e.message)}}
+function openTool(id){$('home').style.display='none';document.querySelectorAll('.card').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
+function home(){$('home').style.display='block';document.querySelectorAll('.card').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
+function calcDistance(){run('dres',()=>{let dx=num('dx2')-num('dx1'),dy=num('dy2')-num('dy1');show('dres','فرق X: '+fmt(dx)+'\\nفرق Y: '+fmt(dy)+'\\nالمسافة الأفقية: '+fmt(Math.hypot(dx,dy))+' m')})}
+function parseCoords(){let rows=$('coords').value.trim().split(/\n+/).map(x=>x.trim().split(/[,\s;]+/).map(Number));if(rows.length<3||rows.some(r=>r.length<2||!Number.isFinite(r[0])||!Number.isFinite(r[1])))throw Error('أدخل 3 نقاط على الأقل بصيغة X,Y');return rows.map(r=>[r[0],r[1]])}
+function calcArea(){run('ares',()=>{let p=parseCoords(),a=0,per=0;for(let i=0;i<p.length;i++){let q=p[(i+1)%p.length];a+=p[i][0]*q[1]-q[0]*p[i][1];per+=Math.hypot(q[0]-p[i][0],q[1]-p[i][1])}show('ares','عدد الرؤوس: '+p.length+'\\nالمساحة: '+fmt(Math.abs(a)/2)+' m²\\nالمحيط: '+fmt(per)+' m')})}
+function calcBearing(){run('bres',()=>{let dx=num('bx2')-num('bx1'),dy=num('by2')-num('by1'),az=(Math.atan2(dx,dy)*180/Math.PI+360)%360;show('bres','المسافة: '+fmt(Math.hypot(dx,dy))+' m\\nالسمت من الشمال باتجاه عقارب الساعة: '+fmt(az)+'°')})}
+function calcLevel(){run('lres',()=>{let hi=num('bm')+num('bs'),rl=hi-num('fs');show('lres','ارتفاع الجهاز HI: '+fmt(hi)+' m\\nمنسوب النقطة RL: '+fmt(rl)+' m')})}
+function calcVolume(){run('vres',()=>{let a=num('v1'),b=num('v2'),d=num('vd');if(a<0||b<0||d<0)throw Error('القيم لا يمكن أن تكون سالبة');show('vres','الحجم بطريقة متوسط مساحتي النهايتين: '+fmt((a+b)*d/2)+' m³')})}
+function convertUnits(){run('cres',()=>{let factors={m:1,km:1000,ft:.3048,ha:10000,acre:4046.8564224,sqm:1},v=num('cv'),f=$('from').value,t=$('to').value;let area=['ha','acre','sqm'].includes(f),area2=['ha','acre','sqm'].includes(t);if(area!==area2)throw Error('لا يمكن تحويل وحدات الطول إلى المساحة مباشرة');show('cres',fmt(v*factors[f]/factors[t])+' '+t)})}
+function processPoints(){run('pres',()=>{let rows=$('ptdata').value.trim().split(/\n+/).map(x=>x.split(/[,\s;]+/));if(!rows.length||rows.some(r=>r.length<3||!Number.isFinite(Number(r[1]))||!Number.isFinite(Number(r[2]))))throw Error('صيغة السطر: الاسم,X,Y');let out=rows.map(r=>r[0]+'  |  X='+fmt(Number(r[1]))+'  Y='+fmt(Number(r[2])));show('pres','عدد النقاط: '+rows.length+'\\n\\n'+out.join('\\n'))})}
+function divideArea(){run('divres',()=>{let a=num('total'),n=num('parts');if(a<=0||n<1||!Number.isInteger(n))throw Error('أدخل مساحة موجبة وعدداً صحيحاً للحصص');show('divres','مساحة كل حصة: '+fmt(a/n)+' m²\\nعدد الحصص: '+n)})}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
